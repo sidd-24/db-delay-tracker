@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_stops
+    description: Timetabled passenger train stops; the basis of all punctuality figures.
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+      - name: eva
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stations')
+                field: eva
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [long distance, regional, S-Bahn]
+  - name: station_month
+    description: Monthly punctuality per station and train category.
+  - name: hour_of_day
+    description: Punctuality by planned hour, weekdays vs weekends, last 12 months.
+  - name: lines
+    description: Punctuality per line, last 12 months, lines with at least 1,000 stops.
+  - name: coverage
+    description: Days with data per station and month.

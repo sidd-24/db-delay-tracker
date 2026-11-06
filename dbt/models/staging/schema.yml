@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_stops
+    description: One row per train stop at our stations, typed and flagged.
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+      - name: event
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [departure, arrival]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [long distance, regional, S-Bahn, other]
+      - name: planned_time
+        data_tests: [not_null]

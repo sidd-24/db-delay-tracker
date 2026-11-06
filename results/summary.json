@@ -1,0 +1,558 @@
+{
+  "period": {
+    "first_day": "2024-07-01",
+    "last_day": "2026-10-31",
+    "stops": "1571217"
+  },
+  "last_12_months_by_category": [
+    {
+      "category": "S-Bahn",
+      "stops": 245242,
+      "punctual_share": 0.9329520584713218,
+      "canceled_share": 0.012367375898092496,
+      "late_15_share": 0.014316389313292315
+    },
+    {
+      "category": "regional",
+      "stops": 361069,
+      "punctual_share": 0.8366164770489405,
+      "canceled_share": 0.015287936654766817,
+      "late_15_share": 0.04600058517043089
+    },
+    {
+      "category": "long distance",
+      "stops": 83447,
+      "punctual_share": 0.5928514176936178,
+      "canceled_share": 0.04245808716910134,
+      "late_15_share": 0.24705690812543835
+    }
+  ],
+  "last_12_months_by_station": [
+    {
+      "station": "Bamberg",
+      "category": "S-Bahn",
+      "stops": 15306.0,
+      "punctual_share": 0.9301864968917465,
+      "canceled_share": 0.00620671632039723,
+      "late_15_share": 0.01512645963030534
+    },
+    {
+      "station": "Bamberg",
+      "category": "regional",
+      "stops": 91012.0,
+      "punctual_share": 0.8764939674471822,
+      "canceled_share": 0.009405353140245242,
+      "late_15_share": 0.027974080972537216
+    },
+    {
+      "station": "Fürth (Bay) Hbf",
+      "category": "S-Bahn",
+      "stops": 47716.0,
+      "punctual_share": 0.9284011420206714,
+      "canceled_share": 0.009787073518316708,
+      "late_15_share": 0.017138356795847378
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "regional",
+      "stops": 154260.0,
+      "punctual_share": 0.7940495745405163,
+      "canceled_share": 0.02050434331647867,
+      "late_15_share": 0.06724294960643576
+    },
+    {
+      "station": "Erlangen",
+      "category": "S-Bahn",
+      "stops": 35395.0,
+      "punctual_share": 0.933621644565391,
+      "canceled_share": 0.011075010594716769,
+      "late_15_share": 0.015627827453358643
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "S-Bahn",
+      "stops": 146825.0,
+      "punctual_share": 0.9346514324287865,
+      "canceled_share": 0.014159713945172825,
+      "late_15_share": 0.012974559575659832
+    },
+    {
+      "station": "Erlangen",
+      "category": "regional",
+      "stops": 33399.0,
+      "punctual_share": 0.8815014307307258,
+      "canceled_share": 0.010599119734123776,
+      "late_15_share": 0.030682147144215795
+    },
+    {
+      "station": "Fürth (Bay) Hbf",
+      "category": "regional",
+      "stops": 82398.0,
+      "punctual_share": 0.8529010115339829,
+      "canceled_share": 0.013920240782543265,
+      "late_15_share": 0.03287924550311431
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "long distance",
+      "stops": 62677.0,
+      "punctual_share": 0.582247025799788,
+      "canceled_share": 0.040796464412783,
+      "late_15_share": 0.25471810937540146
+    },
+    {
+      "station": "Bamberg",
+      "category": "long distance",
+      "stops": 11774.0,
+      "punctual_share": 0.6298445676934673,
+      "canceled_share": 0.04739255987769662,
+      "late_15_share": 0.226234033227527
+    },
+    {
+      "station": "Erlangen",
+      "category": "long distance",
+      "stops": 8866.0,
+      "punctual_share": 0.6145112808982789,
+      "canceled_share": 0.04759756372659599,
+      "late_15_share": 0.2234521707958062
+    },
+    {
+      "station": "Fürth (Bay) Hbf",
+      "category": "long distance",
+      "stops": 130.0,
+      "punctual_share": 0.5190239867659222,
+      "canceled_share": 0.046153846153846156,
+      "late_15_share": 0.3448304383788255
+    }
+  ],
+  "year_on_year": [
+    {
+      "category": "S-Bahn",
+      "period": "last 12 months",
+      "punctual_share": 0.9329045446465282,
+      "canceled_share": 0.012585359809766163
+    },
+    {
+      "category": "S-Bahn",
+      "period": "previous 12 months",
+      "punctual_share": 0.9115878347116871,
+      "canceled_share": 0.01525985312171361
+    },
+    {
+      "category": "long distance",
+      "period": "last 12 months",
+      "punctual_share": 0.5896509820779523,
+      "canceled_share": 0.04184711923948459
+    },
+    {
+      "category": "long distance",
+      "period": "previous 12 months",
+      "punctual_share": 0.6210394979470204,
+      "canceled_share": 0.05464178992039776
+    },
+    {
+      "category": "regional",
+      "period": "last 12 months",
+      "punctual_share": 0.8317480815524769,
+      "canceled_share": 0.01576586199530015
+    },
+    {
+      "category": "regional",
+      "period": "previous 12 months",
+      "punctual_share": 0.8400847236475887,
+      "canceled_share": 0.02611139754186971
+    }
+  ],
+  "lines": [
+    {
+      "line": "S1",
+      "category": "S-Bahn",
+      "stops": 124564,
+      "stations": 4,
+      "canceled_share": 0.010837802254262868,
+      "punctual_share": 0.9288352122850163,
+      "late_15_share": 0.017085068218526546,
+      "avg_delay_min": 1.6227481455316142
+    },
+    {
+      "line": "ICE",
+      "category": "long distance",
+      "stops": 73032,
+      "stations": 4,
+      "canceled_share": 0.03743564464892102,
+      "punctual_share": 0.5968850988710619,
+      "late_15_share": 0.24009509844397306,
+      "avg_delay_min": 10.959593055099134
+    },
+    {
+      "line": "RE14",
+      "category": "regional",
+      "stops": 51415,
+      "stations": 4,
+      "canceled_share": 0.00988038510162404,
+      "punctual_share": 0.8527198789855215,
+      "late_15_share": 0.03492917902677642,
+      "avg_delay_min": 2.973334629971798
+    },
+    {
+      "line": "S2",
+      "category": "S-Bahn",
+      "stops": 41582,
+      "stations": 1,
+      "canceled_share": 0.014260978307921697,
+      "punctual_share": 0.9646456020495303,
+      "late_15_share": 0.0075637428327436865,
+      "avg_delay_min": 0.9538261747871675
+    },
+    {
+      "line": "RE19",
+      "category": "regional",
+      "stops": 32087,
+      "stations": 4,
+      "canceled_share": 0.01293358681085798,
+      "punctual_share": 0.905267146646457,
+      "late_15_share": 0.023904256662877352,
+      "avg_delay_min": 2.1689157602767475
+    },
+    {
+      "line": "RE10",
+      "category": "regional",
+      "stops": 28038,
+      "stations": 2,
+      "canceled_share": 0.011056423425351309,
+      "punctual_share": 0.7674745726033326,
+      "late_15_share": 0.05777970136334127,
+      "avg_delay_min": 4.302660674798488
+    },
+    {
+      "line": "S4",
+      "category": "S-Bahn",
+      "stops": 27473,
+      "stations": 1,
+      "canceled_share": 0.011393004040330506,
+      "punctual_share": 0.9339521862452573,
+      "late_15_share": 0.012082366375658453,
+      "avg_delay_min": 1.4148436646889673
+    },
+    {
+      "line": "S6",
+      "category": "S-Bahn",
+      "stops": 23505,
+      "stations": 2,
+      "canceled_share": 0.008083386513507764,
+      "punctual_share": 0.9025394646533974,
+      "late_15_share": 0.015528483184625944,
+      "avg_delay_min": 2.2441182727079343
+    },
+    {
+      "line": "RB11",
+      "category": "regional",
+      "stops": 23003,
+      "stations": 2,
+      "canceled_share": 0.022562274485936618,
+      "punctual_share": 0.8941841320695946,
+      "late_15_share": 0.02095848351354959,
+      "avg_delay_min": 1.9043603008303265
+    },
+    {
+      "line": "RE20",
+      "category": "regional",
+      "stops": 22294,
+      "stations": 4,
+      "canceled_share": 0.009643850363326456,
+      "punctual_share": 0.8320500045293958,
+      "late_15_share": 0.04080985596521424,
+      "avg_delay_min": 3.3117879250022426
+    },
+    {
+      "line": "S3",
+      "category": "S-Bahn",
+      "stops": 20095,
+      "stations": 1,
+      "canceled_share": 0.02353819358049266,
+      "punctual_share": 0.926925038245793,
+      "late_15_share": 0.014125446200917898,
+      "avg_delay_min": 1.799601891017666
+    },
+    {
+      "line": "RB30",
+      "category": "regional",
+      "stops": 16413,
+      "stations": 1,
+      "canceled_share": 0.00578809480290014,
+      "punctual_share": 0.904989579502268,
+      "late_15_share": 0.019982836827264927,
+      "avg_delay_min": 2.128434777310668
+    },
+    {
+      "line": "RB12",
+      "category": "regional",
+      "stops": 16198,
+      "stations": 2,
+      "canceled_share": 0.006667489813557229,
+      "punctual_share": 0.8903606965174129,
+      "late_15_share": 0.021703980099502487,
+      "avg_delay_min": 2.2379306087171256
+    },
+    {
+      "line": "RB53",
+      "category": "regional",
+      "stops": 15059,
+      "stations": 1,
+      "canceled_share": 0.007769440201872634,
+      "punctual_share": 0.8797349752375854,
+      "late_15_share": 0.03326194619194218,
+      "avg_delay_min": 2.6141842087788034
+    },
+    {
+      "line": "RE28",
+      "category": "regional",
+      "stops": 14705,
+      "stations": 4,
+      "canceled_share": 0.0097245834750085,
+      "punctual_share": 0.8762964489319321,
+      "late_15_share": 0.030015797788309637,
+      "avg_delay_min": 2.5009860591635498
+    },
+    {
+      "line": "RE29",
+      "category": "regional",
+      "stops": 14238,
+      "stations": 4,
+      "canceled_share": 0.014889731703890996,
+      "punctual_share": 0.8770141166405248,
+      "late_15_share": 0.03507771281905034,
+      "avg_delay_min": 2.728543334738025
+    },
+    {
+      "line": "RE40",
+      "category": "regional",
+      "stops": 13742,
+      "stations": 1,
+      "canceled_share": 0.012006985882695387,
+      "punctual_share": 0.6831712348953728,
+      "late_15_share": 0.09129089301503095,
+      "avg_delay_min": 5.263062145248145
+    },
+    {
+      "line": "RE41",
+      "category": "regional",
+      "stops": 13682,
+      "stations": 1,
+      "canceled_share": 0.00818593772840228,
+      "punctual_share": 0.67578125,
+      "late_15_share": 0.0933814858490566,
+      "avg_delay_min": 5.363908785265312
+    },
+    {
+      "line": "RB26",
+      "category": "regional",
+      "stops": 12896,
+      "stations": 1,
+      "canceled_share": 0.014035359801488834,
+      "punctual_share": 0.8695139216611609,
+      "late_15_share": 0.010618216139688533,
+      "avg_delay_min": 2.6038306451612905
+    },
+    {
+      "line": "RE1",
+      "category": "regional",
+      "stops": 9766,
+      "stations": 1,
+      "canceled_share": 0.05959451157075568,
+      "punctual_share": 0.6632175144319791,
+      "late_15_share": 0.16087572159895436,
+      "avg_delay_min": 7.204689739913987
+    },
+    {
+      "line": "RB25",
+      "category": "regional",
+      "stops": 8954,
+      "stations": 1,
+      "canceled_share": 0.006477551932097387,
+      "punctual_share": 0.9143338954468803,
+      "late_15_share": 0.009106239460370995,
+      "avg_delay_min": 1.9917355371900827
+    },
+    {
+      "line": "S5",
+      "category": "S-Bahn",
+      "stops": 8023,
+      "stations": 1,
+      "canceled_share": 0.014209148697494702,
+      "punctual_share": 0.9339992413705904,
+      "late_15_share": 0.010747249968390441,
+      "avg_delay_min": 1.4874735136482613
+    },
+    {
+      "line": "RB16",
+      "category": "regional",
+      "stops": 8010,
+      "stations": 1,
+      "canceled_share": 0.0348314606741573,
+      "punctual_share": 0.8077222078258616,
+      "late_15_share": 0.08214563358383001,
+      "avg_delay_min": 4.061173533083646
+    },
+    {
+      "line": "IC",
+      "category": "long distance",
+      "stops": 7660,
+      "stations": 4,
+      "canceled_share": 0.0954308093994778,
+      "punctual_share": 0.6638279445727483,
+      "late_15_share": 0.17811778290993072,
+      "avg_delay_min": 7.4469973890339425
+    },
+    {
+      "line": "RB31",
+      "category": "regional",
+      "stops": 7566,
+      "stations": 1,
+      "canceled_share": 0.013084853291038858,
+      "punctual_share": 0.9078612561939199,
+      "late_15_share": 0.022900763358778626,
+      "avg_delay_min": 1.9681469733016124
+    },
+    {
+      "line": "RE16",
+      "category": "regional",
+      "stops": 7204,
+      "stations": 1,
+      "canceled_share": 0.018739589117157136,
+      "punctual_share": 0.8055476931786018,
+      "late_15_share": 0.0642513444664591,
+      "avg_delay_min": 3.8624375347029427
+    },
+    {
+      "line": "RE90",
+      "category": "regional",
+      "stops": 5985,
+      "stations": 1,
+      "canceled_share": 0.06232247284878864,
+      "punctual_share": 0.726039621631269,
+      "late_15_share": 0.1807960021417098,
+      "avg_delay_min": 6.355555555555555
+    },
+    {
+      "line": "RE60",
+      "category": "regional",
+      "stops": 5953,
+      "stations": 1,
+      "canceled_share": 0.04048378968587267,
+      "punctual_share": 0.8757002801120448,
+      "late_15_share": 0.04481792717086835,
+      "avg_delay_min": 2.5931463127834706
+    },
+    {
+      "line": "RE35",
+      "category": "regional",
+      "stops": 5952,
+      "stations": 2,
+      "canceled_share": 0.012600806451612902,
+      "punctual_share": 0.845669559298962,
+      "late_15_share": 0.03215926493108729,
+      "avg_delay_min": 2.9030577956989245
+    },
+    {
+      "line": "RE54",
+      "category": "regional",
+      "stops": 4904,
+      "stations": 1,
+      "canceled_share": 0.01366231647634584,
+      "punctual_share": 0.8774033491833781,
+      "late_15_share": 0.04858383295431052,
+      "avg_delay_min": 3.0897226753670473
+    },
+    {
+      "line": "RE22",
+      "category": "regional",
+      "stops": 4758,
+      "stations": 1,
+      "canceled_share": 0.02837326607818411,
+      "punctual_share": 0.7968411942881869,
+      "late_15_share": 0.05949805279099957,
+      "avg_delay_min": 3.6757040773434215
+    },
+    {
+      "line": "RE38",
+      "category": "regional",
+      "stops": 4603,
+      "stations": 2,
+      "canceled_share": 0.01346947642841625,
+      "punctual_share": 0.8837004405286344,
+      "late_15_share": 0.02378854625550661,
+      "avg_delay_min": 2.218118618292418
+    },
+    {
+      "line": "NJ",
+      "category": "long distance",
+      "stops": 2745,
+      "stations": 1,
+      "canceled_share": 0.02841530054644809,
+      "punctual_share": 0.30446194225721784,
+      "late_15_share": 0.6066741657292838,
+      "avg_delay_min": 43.68743169398907
+    },
+    {
+      "line": "RE50",
+      "category": "regional",
+      "stops": 2541,
+      "stations": 1,
+      "canceled_share": 0.0149547422274695,
+      "punctual_share": 0.7317073170731707,
+      "late_15_share": 0.07916833266693322,
+      "avg_delay_min": 4.7272727272727275
+    },
+    {
+      "line": "RE32",
+      "category": "regional",
+      "stops": 2476,
+      "stations": 2,
+      "canceled_share": 0.014539579967689823,
+      "punctual_share": 0.769672131147541,
+      "late_15_share": 0.05245901639344262,
+      "avg_delay_min": 3.9503231017770597
+    },
+    {
+      "line": "RE31",
+      "category": "regional",
+      "stops": 1753,
+      "stations": 1,
+      "canceled_share": 0.018824871648602397,
+      "punctual_share": 0.7073880162885399,
+      "late_15_share": 0.12390924956369982,
+      "avg_delay_min": 5.435253850541928
+    },
+    {
+      "line": "RE55",
+      "category": "regional",
+      "stops": 1587,
+      "stations": 1,
+      "canceled_share": 0.020793950850661626,
+      "punctual_share": 0.8706563706563707,
+      "late_15_share": 0.052123552123552123,
+      "avg_delay_min": 3.0207939508506616
+    },
+    {
+      "line": "RE30",
+      "category": "regional",
+      "stops": 1531,
+      "stations": 2,
+      "canceled_share": 0.005225342913128674,
+      "punctual_share": 0.6655716162943496,
+      "late_15_share": 0.133377135348226,
+      "avg_delay_min": 6.193337687785761
+    },
+    {
+      "line": "RE47",
+      "category": "regional",
+      "stops": 1131,
+      "stations": 1,
+      "canceled_share": 0.011494252873563218,
+      "punctual_share": 0.6866606982990152,
+      "late_15_share": 0.11190689346463742,
+      "avg_delay_min": 5.893015030946065
+    }
+  ]
+}

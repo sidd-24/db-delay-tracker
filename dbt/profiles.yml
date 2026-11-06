@@ -1,0 +1,7 @@
+db_delays:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE', 'data/warehouse.duckdb') }}"
+      threads: 4

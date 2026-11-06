@@ -1,0 +1,24 @@
+name: db_delays
+version: "1.0.0"
+profile: db_delays
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+
+vars:
+  raw_glob: "data/raw/*.parquet"     # relative to the repository root, where dbt is run from
+
+models:
+  db_delays:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  db_delays:
+    stations:
+      +column_types:
+        eva: varchar
