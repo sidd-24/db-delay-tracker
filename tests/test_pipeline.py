@@ -5,9 +5,11 @@ import sys
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 import pytest
 
 import ingest
+import report
 
 ROOT = Path(__file__).resolve().parent.parent
 DBT = shutil.which("dbt", path=str(Path(sys.executable).parent)) or "dbt"
@@ -37,6 +39,49 @@ def test_extract_sql_filters_on_station_ids():
 
 def test_station_list_comes_from_the_dbt_seed():
     assert ingest.station_ids() == ["08000284", "08000114", "08001844", "08000025"]
+
+
+class FakeConnection:
+    """Fails each call with the next queued error; succeeds once the queue is empty."""
+    def __init__(self, target: Path, errors: list[Exception]):
+        self.target, self.errors, self.calls = target, errors, 0
+
+    def execute(self, sql: str):
+        self.calls += 1
+        self.target.write_text("partial")
+        if self.errors:
+            raise self.errors.pop(0)
+
+
+def test_fetch_month_waits_out_the_rate_limit_and_retries(tmp_path, monkeypatch):
+    waits = []
+    monkeypatch.setattr(ingest.time, "sleep", waits.append)
+    con = FakeConnection(tmp_path / "stops-2026-11.parquet", [duckdb.HTTPException("HTTP GET error (HTTP 429)")])
+    ingest.fetch_month(con, "2026-11", ["08000284"], con.target)
+    assert con.calls == 2 and waits == [ingest.RATE_LIMIT_WAIT]
+
+
+def test_fetch_month_fails_on_other_errors_without_leaving_a_partial_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest.time, "sleep", lambda s: pytest.fail("should not wait"))
+    con = FakeConnection(tmp_path / "stops-2026-11.parquet", [duckdb.IOException("HTTP 404")])
+    with pytest.raises(duckdb.IOException):
+        ingest.fetch_month(con, "2026-11", ["08000284"], con.target)
+    assert not con.target.exists()
+
+
+def test_readme_results_table_is_replaced_between_the_markers():
+    by_category = pd.DataFrame({"category": ["long distance", "S-Bahn", "regional"], "stops": [100, 2000, 300],
+                                "punctual_share": [0.5, 0.933, 0.8], "late_15_share": [0.25, 0.014, 0.05],
+                                "canceled_share": [0.04, 0.012, 0.015]})
+    period = pd.DataFrame({"first_day": ["2024-07-01"], "last_day": ["2026-11-30"], "stops": [2400]})
+    block = report.results_block(by_category, period, pd.Timestamp("2026-11-01"))
+    readme = f"intro\n{report.README_START}\nold table\n{report.README_END}\nnotes"
+    updated = report.replace_block(readme, block)
+    assert "old table" not in updated and updated.startswith("intro\n") and updated.endswith("notes")
+    assert "(December 2025 – November 2026)" in block and "2,400 stops from 1 July 2024 to 30 November 2026" in block
+    assert block.splitlines()[-3:] == ["| S-Bahn | 2,000 | **93.3 %** | 1.4 % | 1.2 % |",
+                                       "| Regional (RE, RB) | 300 | **80.0 %** | 5.0 % | 1.5 % |",
+                                       "| Long distance (ICE, IC, NJ) | 100 | **50.0 %** | 25.0 % | 4.0 % |"]
 
 
 # ─── Transform: the dbt models on edge cases ───────────────────────────────────

@@ -11,6 +11,7 @@ DuckDB reads the remote files directly and only downloads the parts it needs, so
 import argparse
 import csv
 import json
+import time
 import urllib.request
 from pathlib import Path
 
@@ -20,6 +21,9 @@ DATASET = "https://huggingface.co/datasets/piebro/deutsche-bahn-data"
 LISTING = "https://huggingface.co/api/datasets/piebro/deutsche-bahn-data/tree/main/monthly_processed_data"
 RAW = Path("data/raw")
 STATIONS = Path("dbt/seeds/stations.csv")
+# Hugging Face allows 3,000 file requests per 5-minute window per IP, and one month takes about 320,
+# so a full download (e.g. in CI, where data/raw starts empty) runs into the limit.
+RATE_LIMIT_WAIT = 300
 
 
 def available_months() -> list[str]:
@@ -47,6 +51,20 @@ def months_to_fetch(available: list[str], present: set[str], requested: list[str
     return sorted(set(missing) | {available[-1]}) if available else []
 
 
+def fetch_month(con, month: str, stations: list[str], target: Path, attempts: int = 6) -> None:
+    """Copies one month, waiting out Hugging Face's rate limit (HTTP 429) instead of failing."""
+    for attempt in range(attempts):
+        try:
+            con.execute(extract_sql(month, stations, target))
+            return
+        except duckdb.Error as error:
+            target.unlink(missing_ok=True)  # a half-written file would count as downloaded next time
+            if "429" not in str(error) or attempt == attempts - 1:
+                raise
+            print(f"{month}: rate limited by Hugging Face, waiting {RATE_LIMIT_WAIT} s")
+            time.sleep(RATE_LIMIT_WAIT)
+
+
 def main(requested: list[str] | None = None) -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     present = {p.stem.removeprefix("stops-") for p in RAW.glob("stops-*.parquet")}
@@ -55,7 +73,7 @@ def main(requested: list[str] | None = None) -> None:
     con.execute("INSTALL httpfs; LOAD httpfs; SET enable_progress_bar = false")
     for month in months_to_fetch(available_months(), present, requested):
         target = RAW / f"stops-{month}.parquet"
-        con.execute(extract_sql(month, stations, target))
+        fetch_month(con, month, stations, target)
         rows = con.execute(f"SELECT count(*) FROM '{target.as_posix()}'").fetchone()[0]
         print(f"{month}: {rows:,} stops")
 

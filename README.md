@@ -2,7 +2,7 @@
 
 ![tests](https://github.com/sidd-24/db-delay-tracker/actions/workflows/tests.yml/badge.svg)
 
-A data pipeline that tracks train punctuality on the Nürnberg – Fürth – Erlangen – Bamberg corridor. It covers 28 months of real stop-level data from Deutsche Bahn: 1.57 million train stops at four stations.
+A data pipeline that tracks train punctuality on the Nürnberg – Fürth – Erlangen – Bamberg corridor. It uses real stop-level data from Deutsche Bahn for four stations, from July 2024 onwards, and refreshes itself every month.
 
 ```mermaid
 flowchart LR
@@ -15,13 +15,17 @@ flowchart LR
 
 ## Results
 
-**Last 12 months** (November 2025 – October 2026). A stop counts as punctual when it is less than 6 minutes late, which is DB's own definition.
+<!-- results:start -->
+**Last 12 months** (December 2025 – November 2026). The data covers 1,628,661 stops from 1 July 2024 to 30 November 2026 and is refreshed every month. A stop counts as punctual when it is less than 6 minutes late, which is DB's own definition.
 
 | | Stops | Punctual | ≥ 15 min late | Cancelled |
 |---|---:|---:|---:|---:|
-| S-Bahn | 245,242 | **93.3 %** | 1.4 % | 1.2 % |
-| Regional (RE, RB) | 361,069 | **83.7 %** | 4.6 % | 1.5 % |
-| Long distance (ICE, IC, NJ) | 83,447 | **59.3 %** | 24.7 % | 4.2 % |
+| S-Bahn | 247,689 | **93.3 %** | 1.5 % | 1.3 % |
+| Regional (RE, RB) | 361,947 | **84.1 %** | 4.5 % | 1.6 % |
+| Long distance (ICE, IC, NJ) | 81,809 | **59.9 %** | 24.3 % | 4.1 % |
+<!-- results:end -->
+
+*The table above and the charts are refreshed every month. The notes below describe November 2025 – October 2026.*
 
 ![Punctuality by station](docs/stations.png)
 
@@ -66,7 +70,7 @@ All 39 lines with at least 1,000 stops are in [`results/summary.json`](results/s
 - `fct_stops`: timetabled passenger stops only, with punctuality flags.
 - Marts: `station_month`, `hour_of_day`, `lines` and `coverage`.
 
-**Data tests** (20, run on every build): unique and not-null keys, accepted values, the station relationship, plus four custom checks:
+**Data tests** (13, run on every build): unique and not-null keys, accepted values, the station relationship, plus four custom checks:
 - shares between 0 and 1;
 - no implausible delays;
 - every line label has its prefix;
@@ -94,10 +98,10 @@ python -m venv .venv
 .venv\Scripts\activate             # source .venv/bin/activate on Mac/Linux
 pip install -r requirements.txt
 
-python ingest.py                                       # 28 months, about 10 minutes
-dbt build --project-dir dbt --profiles-dir dbt         # models + 20 data tests
+python ingest.py                                       # every month since July 2024; waits if Hugging Face rate-limits
+dbt build --project-dir dbt --profiles-dir dbt         # models + 13 data tests
 python report.py                                       # charts and results/summary.json
-pytest                                                 # 10 tests, no download needed
+pytest                                                 # 13 tests, no download needed
 ```
 
 The tests run the real dbt project twice:

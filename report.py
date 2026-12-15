@@ -1,5 +1,6 @@
 """
-Analysis on top of the dbt marts: charts in docs/ and the headline numbers in results/summary.json.
+Analysis on top of the dbt marts: charts in docs/, the headline numbers in results/summary.json
+and the results table in README.md.
 
     python report.py
 """
@@ -17,6 +18,8 @@ WAREHOUSE = "data/warehouse.duckdb"
 CATEGORIES = ["S-Bahn", "regional", "long distance"]
 COLORS = {"S-Bahn": "#16a34a", "regional": "#2563eb", "long distance": "#dc2626"}
 FULL_HISTORY = "station in (select station from coverage group by station having min(month) = (select min(month) from coverage))"
+README_START, README_END = "<!-- results:start -->", "<!-- results:end -->"
+CATEGORY_LABELS = {"S-Bahn": "S-Bahn", "regional": "Regional (RE, RB)", "long distance": "Long distance (ICE, IC, NJ)"}
 
 
 def query(con, sql: str) -> pd.DataFrame:
@@ -106,6 +109,28 @@ def year_on_year(con) -> pd.DataFrame:
         group by all order by category, period""")
 
 
+def results_block(by_category: pd.DataFrame, period: pd.DataFrame, last_month: pd.Timestamp) -> str:
+    """The README's headline table, so each monthly refresh updates it too."""
+    first_month, p = last_month - pd.DateOffset(months=11), period.iloc[0]
+    first_day, last_day = pd.Timestamp(p.first_day), pd.Timestamp(p.last_day)
+    rows = by_category.set_index("category").loc[CATEGORIES]
+    return "\n".join([
+        f"**Last 12 months** ({first_month:%B %Y} – {last_month:%B %Y}). The data covers {int(p.stops):,} stops from "
+        f"{first_day.day} {first_day:%B %Y} to {last_day.day} {last_day:%B %Y} and is refreshed every month. "
+        "A stop counts as punctual when it is less than 6 minutes late, which is DB's own definition.",
+        "",
+        "| | Stops | Punctual | ≥ 15 min late | Cancelled |",
+        "|---|---:|---:|---:|---:|",
+        *(f"| {CATEGORY_LABELS[c]} | {int(r.stops):,} | **{r.punctual_share:.1%}** | {r.late_15_share:.1%} | {r.canceled_share:.1%} |"
+          .replace("%", " %") for c, r in rows.iterrows()),
+    ])
+
+
+def replace_block(readme: str, block: str) -> str:
+    start, end = readme.index(README_START) + len(README_START), readme.index(README_END)
+    return f"{readme[:start]}\n{block}\n{readme[end:]}"
+
+
 def main():
     Path("docs").mkdir(exist_ok=True)
     Path("results").mkdir(exist_ok=True)
@@ -127,6 +152,9 @@ def main():
                "last_12_months_by_station": stations.to_dict("records"), "year_on_year": yoy.to_dict("records"),
                "lines": lines.to_dict("records")}
     Path("results/summary.json").write_text(json.dumps(summary, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
+    last_month = pd.Timestamp(query(con, "select max(month) as m from fct_stops").m[0])
+    readme = Path("README.md")
+    readme.write_text(replace_block(readme.read_text(encoding="utf-8"), results_block(by_category, period, last_month)), encoding="utf-8")
     for name, table in [("by category", by_category), ("by station", stations), ("year on year", yoy)]:
         print(f"\n{name}\n{table.round(3).to_string(index=False)}")
 
