@@ -27,7 +27,9 @@ def dbt_build(raw_glob: str, warehouse: Path) -> subprocess.CompletedProcess:
 def test_months_to_fetch_takes_missing_months_and_refreshes_the_newest():
     available = ["2026-08", "2026-09", "2026-10"]
     assert ingest.months_to_fetch(available, {"2026-08", "2026-09", "2026-10"}, None) == ["2026-10"]
-    assert ingest.months_to_fetch(available, {"2026-09"}, None) == ["2026-08", "2026-10"]
+    # 2026-09 was the newest month last time, so it may have been incomplete then
+    assert ingest.months_to_fetch(available, {"2026-08", "2026-09"}, None) == ["2026-09", "2026-10"]
+    assert ingest.months_to_fetch(available, set(), None) == available
     assert ingest.months_to_fetch(available, set(), ["2026-09", "2030-01"]) == ["2026-09"]
 
 
@@ -75,13 +77,21 @@ def test_readme_results_table_is_replaced_between_the_markers():
                                 "canceled_share": [0.04, 0.012, 0.015]})
     period = pd.DataFrame({"first_day": ["2024-07-01"], "last_day": ["2026-11-30"], "stops": [2400]})
     block = report.results_block(by_category, period, pd.Timestamp("2026-11-01"))
-    readme = f"intro\n{report.README_START}\nold table\n{report.README_END}\nnotes"
-    updated = report.replace_block(readme, block)
+    readme = "intro\n<!-- results:start -->\nold table\n<!-- results:end -->\nnotes"
+    updated = report.replace_block(readme, "results", block)
     assert "old table" not in updated and updated.startswith("intro\n") and updated.endswith("notes")
     assert "(December 2025 – November 2026)" in block and "2,400 stops from 1 July 2024 to 30 November 2026" in block
     assert block.splitlines()[-3:] == ["| S-Bahn | 2,000 | **93.3 %** | 1.4 % | 1.2 % |",
                                        "| Regional (RE, RB) | 300 | **80.0 %** | 5.0 % | 1.5 % |",
                                        "| Long distance (ICE, IC, NJ) | 100 | **50.0 %** | 25.0 % | 4.0 % |"]
+
+
+def test_readme_line_table_is_sorted_and_leaves_out_lines_that_no_longer_run():
+    lines = pd.DataFrame({"line": ["ICE", "S2", "RB99"], "stops": [73000, 41000, 1200],
+                          "punctual_share": [0.6, 0.96, 0.9], "late_15_share": [0.24, 0.01, 0.02]})
+    block = report.lines_block(lines).splitlines()
+    assert block[2:4] == ["| S2 | 41,000 | 96.0 % | 1.0 % |", "| ICE | 73,000 | 60.0 % | 24.0 % |"]
+    assert "All 3 lines" in block[-1] and "RB99" not in "".join(block)
 
 
 # ─── Transform: the dbt models on edge cases ───────────────────────────────────
@@ -96,6 +106,7 @@ SELECT * FROM (VALUES
   ('d', 'RB',  'RB11', TIMESTAMP '2026-10-01 13:00', TIMESTAMP '2026-10-01 12:40', NULL, NULL, false, -20, true,  false),
   ('e', 'Bus', 'RE10', TIMESTAMP '2026-10-01 14:00', TIMESTAMP '2026-10-01 14:30', NULL, NULL, false, 30,  false, true),
   ('f', NULL,  '4',    NULL, TIMESTAMP '2026-10-01 15:00', NULL, NULL, false, NULL, false, false),
+  ('h', 'Bus', 'S1',   TIMESTAMP '2026-10-01 17:00', TIMESTAMP '2026-10-01 17:30', NULL, NULL, false, 30,  true,  false),
   ('g', 'RE',  '14',   NULL, NULL, TIMESTAMP '2026-10-01 16:00', TIMESTAMP '2026-10-01 16:07', false, 7, true, false)
 ) AS t(id, train_type, line_number, departure_planned_time, departure_change_time, arrival_planned_time,
        arrival_change_time, departure_is_canceled, delay_in_min, has_plan_record, is_replacement_train)
@@ -146,7 +157,7 @@ def test_implausible_early_delays_are_dropped(edge_case_warehouse):
 
 
 def test_replacement_buses_and_unplanned_records_are_excluded(edge_case_warehouse):
-    assert "e" not in edge_case_warehouse and "f" not in edge_case_warehouse
+    assert not {"e", "f", "h"} & set(edge_case_warehouse)       # "h" is a bus not flagged as replacement
 
 
 def test_full_pipeline_and_data_tests_pass_on_real_sample(tmp_path):

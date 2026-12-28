@@ -40,6 +40,7 @@ typed as (
 select
     *,
     case
+        when train_type = 'Bus' then 'other'    -- a few carry an S-Bahn line without being flagged as replacement
         when train_type in ('ICE', 'IC', 'EC', 'EN', 'NJ') then 'long distance'
         when regexp_matches(line, '^S[0-9]') or train_type in ('S', 'S3') then 'S-Bahn'
         when train_type in ('RE', 'RB', 'ag', 'ARV', 'RE90', 'DPN', 'UEX', 'AKE') then 'regional'

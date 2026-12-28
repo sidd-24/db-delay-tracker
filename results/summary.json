@@ -2,9 +2,16 @@
   "period": {
     "first_day": "2024-07-01",
     "last_day": "2026-11-30",
-    "stops": "1628661"
+    "stops": "1628612"
   },
   "last_12_months_by_category": [
+    {
+      "category": "S-Bahn",
+      "stops": 247640,
+      "punctual_share": 0.93329131125264,
+      "canceled_share": 0.013236956872879986,
+      "late_15_share": 0.014870086281700749
+    },
     {
       "category": "long distance",
       "stops": 81809,
@@ -18,148 +25,141 @@
       "punctual_share": 0.8406645249702334,
       "canceled_share": 0.015886303795859615,
       "late_15_share": 0.04503459663469099
-    },
-    {
-      "category": "S-Bahn",
-      "stops": 247689,
-      "punctual_share": 0.9333046876598531,
-      "canceled_share": 0.01323433822252906,
-      "late_15_share": 0.014867104536247008
     }
   ],
   "last_12_months_by_station": [
     {
       "station": "Bamberg",
+      "category": "S-Bahn",
+      "stops": 15281,
+      "punctual_share": 0.9346780040867444,
+      "canceled_share": 0.0069367188011255805,
+      "late_15_share": 0.015687825456462988
+    },
+    {
+      "station": "Bamberg",
       "category": "long distance",
-      "stops": 11578.0,
-      "punctual_share": 0.6280348997482939,
+      "stops": 11578,
+      "punctual_share": 0.6291696881798404,
       "canceled_share": 0.0471584038694075,
-      "late_15_share": 0.22818144122992057
-    },
-    {
-      "station": "Erlangen",
-      "category": "S-Bahn",
-      "stops": 36256.0,
-      "punctual_share": 0.9356142979192191,
-      "canceled_share": 0.01252206531332745,
-      "late_15_share": 0.01630243444400313
-    },
-    {
-      "station": "Fürth (Bay) Hbf",
-      "category": "S-Bahn",
-      "stops": 48943.0,
-      "punctual_share": 0.9322076037862999,
-      "canceled_share": 0.01076762764848906,
-      "late_15_share": 0.016986730164659326
-    },
-    {
-      "station": "Nürnberg Hbf",
-      "category": "S-Bahn",
-      "stops": 147195.0,
-      "punctual_share": 0.9329718298348796,
-      "canceled_share": 0.014885016474744387,
-      "late_15_share": 0.013718546094425342
-    },
-    {
-      "station": "Nürnberg Hbf",
-      "category": "regional",
-      "stops": 154165.0,
-      "punctual_share": 0.7952979912565502,
-      "canceled_share": 0.021444556157363865,
-      "late_15_share": 0.06667576276215782
-    },
-    {
-      "station": "Fürth (Bay) Hbf",
-      "category": "regional",
-      "stops": 83285.0,
-      "punctual_share": 0.862913936276468,
-      "canceled_share": 0.013940085249444678,
-      "late_15_share": 0.03056948972154458
-    },
-    {
-      "station": "Erlangen",
-      "category": "regional",
-      "stops": 33575.0,
-      "punctual_share": 0.8888389281620303,
-      "canceled_share": 0.010811615785554729,
-      "late_15_share": 0.02911327292701648
-    },
-    {
-      "station": "Bamberg",
-      "category": "S-Bahn",
-      "stops": 15295.0,
-      "punctual_share": 0.9347315046319066,
-      "canceled_share": 0.006930369401765283,
-      "late_15_share": 0.015681695196432897
+      "late_15_share": 0.22733865119651922
     },
     {
       "station": "Bamberg",
       "category": "regional",
-      "stops": 90922.0,
-      "punctual_share": 0.8782791064777659,
+      "stops": 90922,
+      "punctual_share": 0.8783238696343049,
       "canceled_share": 0.010118563164030708,
-      "late_15_share": 0.02797587341771115
+      "late_15_share": 0.027957730045670218
     },
     {
-      "station": "Nürnberg Hbf",
-      "category": "long distance",
-      "stops": 61453.0,
-      "punctual_share": 0.5900701929850305,
-      "canceled_share": 0.0395912323238898,
-      "late_15_share": 0.24896716686563147
+      "station": "Erlangen",
+      "category": "S-Bahn",
+      "stops": 36240,
+      "punctual_share": 0.935641627543036,
+      "canceled_share": 0.012527593818984547,
+      "late_15_share": 0.0162921976302258
     },
     {
       "station": "Erlangen",
       "category": "long distance",
-      "stops": 8744.0,
-      "punctual_share": 0.6173468820959693,
+      "stops": 8744,
+      "punctual_share": 0.6179115214003117,
       "canceled_share": 0.04608874656907594,
-      "late_15_share": 0.22458717553276905
+      "late_15_share": 0.22419374175758303
+    },
+    {
+      "station": "Erlangen",
+      "category": "regional",
+      "stops": 33575,
+      "punctual_share": 0.8888353607129953,
+      "canceled_share": 0.010811615785554729,
+      "late_15_share": 0.029115982175117426
+    },
+    {
+      "station": "Fürth (Bay) Hbf",
+      "category": "S-Bahn",
+      "stops": 48927,
+      "punctual_share": 0.9322093431682473,
+      "canceled_share": 0.010771148854415762,
+      "late_15_share": 0.016983821979792972
     },
     {
       "station": "Fürth (Bay) Hbf",
       "category": "long distance",
-      "stops": 34.0,
-      "punctual_share": 0.5882352941176471,
+      "stops": 34,
+      "punctual_share": 0.5757575757575758,
       "canceled_share": 0.029411764705882353,
-      "late_15_share": 0.2647058823529412
+      "late_15_share": 0.2727272727272727
+    },
+    {
+      "station": "Fürth (Bay) Hbf",
+      "category": "regional",
+      "stops": 83285,
+      "punctual_share": 0.863108794407434,
+      "canceled_share": 0.013940085249444678,
+      "late_15_share": 0.030532584734925525
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "S-Bahn",
+      "stops": 147192,
+      "punctual_share": 0.9329272498999738,
+      "canceled_share": 0.01488531985433991,
+      "late_15_share": 0.01372773554448752
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "long distance",
+      "stops": 61453,
+      "punctual_share": 0.5906206522107977,
+      "canceled_share": 0.0395912323238898,
+      "late_15_share": 0.24848145508839797
+    },
+    {
+      "station": "Nürnberg Hbf",
+      "category": "regional",
+      "stops": 154165,
+      "punctual_share": 0.7953577823463094,
+      "canceled_share": 0.021444556157363865,
+      "late_15_share": 0.06662908680947012
     }
   ],
   "year_on_year": [
     {
       "category": "S-Bahn",
       "period": "last 12 months",
-      "punctual_share": 0.9329222193697436,
-      "canceled_share": 0.01335647699271164
+      "punctual_share": 0.9328879980051024,
+      "canceled_share": 0.013358561967833492
     },
     {
       "category": "S-Bahn",
       "period": "previous 12 months",
-      "punctual_share": 0.9109228608677293,
+      "punctual_share": 0.9111493393617883,
       "canceled_share": 0.014939342189891104
     },
     {
       "category": "long distance",
       "period": "last 12 months",
-      "punctual_share": 0.5960852889727616,
+      "punctual_share": 0.5966887133408568,
       "canceled_share": 0.040785601861356324
     },
     {
       "category": "long distance",
       "period": "previous 12 months",
-      "punctual_share": 0.6177969248464679,
+      "punctual_share": 0.6181116971929917,
       "canceled_share": 0.05189390133628052
     },
     {
       "category": "regional",
       "period": "last 12 months",
-      "punctual_share": 0.835423833103989,
+      "punctual_share": 0.8357097729271707,
       "canceled_share": 0.016405174619029638
     },
     {
       "category": "regional",
       "period": "previous 12 months",
-      "punctual_share": 0.8361272680065817,
+      "punctual_share": 0.8364259001877032,
       "canceled_share": 0.026189227490319916
     }
   ],
@@ -167,12 +167,12 @@
     {
       "line": "S1",
       "category": "S-Bahn",
-      "stops": 126617,
+      "stops": 126572,
       "stations": 4,
-      "canceled_share": 0.012138970280452072,
-      "punctual_share": 0.9299694580808161,
-      "late_15_share": 0.017613572764923164,
-      "avg_delay_min": 1.6178554222576746
+      "canceled_share": 0.012143286034826027,
+      "punctual_share": 0.9299442529333195,
+      "late_15_share": 0.017619912180374155,
+      "avg_delay_min": 1.6184306165660651
     },
     {
       "line": "ICE",
@@ -237,12 +237,12 @@
     {
       "line": "S6",
       "category": "S-Bahn",
-      "stops": 24537,
+      "stops": 24533,
       "stations": 2,
-      "canceled_share": 0.007947181807066878,
-      "punctual_share": 0.9142939315501869,
-      "late_15_share": 0.013722831669337278,
-      "avg_delay_min": 2.090108815258589
+      "canceled_share": 0.007948477560836425,
+      "punctual_share": 0.9142798438463119,
+      "late_15_share": 0.01372508732278611,
+      "avg_delay_min": 2.09044959849998
     },
     {
       "line": "RB11",

@@ -18,12 +18,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - uses: actions/cache@v4
-        with:
-          path: data/raw
-          key: raw-${{ github.run_id }}
-          restore-keys: raw-
-      - run: python ingest.py
+      - run: python ingest.py        # downloads every month: a cache would expire between monthly runs
       - run: dbt build --project-dir dbt --profiles-dir dbt
       - run: python report.py
       - name: Commit updated results

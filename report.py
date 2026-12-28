@@ -1,6 +1,6 @@
 """
 Analysis on top of the dbt marts: charts in docs/, the headline numbers in results/summary.json
-and the results table in README.md.
+and the two tables in README.md.
 
     python report.py
 """
@@ -18,7 +18,9 @@ WAREHOUSE = "data/warehouse.duckdb"
 CATEGORIES = ["S-Bahn", "regional", "long distance"]
 COLORS = {"S-Bahn": "#16a34a", "regional": "#2563eb", "long distance": "#dc2626"}
 FULL_HISTORY = "station in (select station from coverage group by station having min(month) = (select min(month) from coverage))"
-README_START, README_END = "<!-- results:start -->", "<!-- results:end -->"
+SHARES = "avg(is_punctual::int) as punctual_share, avg(is_canceled::int) as canceled_share, avg(is_late_15::int) as late_15_share"
+LAST_12_MONTHS = "month > (select max(month) from fct_stops) - interval 12 month"
+README_LINES = ["S2", "S1", "RE19", "RE14", "RE10", "IC", "ICE", "NJ"]
 CATEGORY_LABELS = {"S-Bahn": "S-Bahn", "regional": "Regional (RE, RB)", "long distance": "Long distance (ICE, IC, NJ)"}
 
 
@@ -33,14 +35,7 @@ def style(ax, ylabel="Punctual (< 6 min late)"):
 
 
 def last_12_months(con) -> pd.DataFrame:
-    return query(con, """
-        select station, category, sum(stops) as stops,
-               sum(stops * punctual_share) / sum(stops) as punctual_share,
-               sum(stops * canceled_share) / sum(stops) as canceled_share,
-               sum(stops * late_15_share) / sum(stops) as late_15_share
-        from station_month
-        where month > (select max(month) from station_month) - interval 12 month
-        group by all""")
+    return query(con, f"select station, category, count(*) as stops, {SHARES} from fct_stops where {LAST_12_MONTHS} group by all order by all")
 
 
 def plot_stations(table: pd.DataFrame, path):
@@ -64,8 +59,8 @@ def plot_stations(table: pd.DataFrame, path):
 
 def plot_trend(con, path) -> pd.DataFrame:
     trend = query(con, f"""
-        select month, category, sum(stops * punctual_share) / sum(stops) as punctual_share
-        from station_month where {FULL_HISTORY} group by all order by month""")
+        select month, category, avg(is_punctual::int) as punctual_share
+        from fct_stops where {FULL_HISTORY} group by all order by month""")
     fig, ax = plt.subplots(figsize=(8, 3.4))
     for category in CATEGORIES:
         part = trend[trend.category == category]
@@ -98,14 +93,10 @@ def plot_hours(con, path):
 def year_on_year(con) -> pd.DataFrame:
     """Last 12 months vs the 12 months before, for the stations with full history."""
     return query(con, f"""
-        with latest as (select max(month) as m from station_month)
-        select category,
-               case when month > (select m from latest) - interval 12 month then 'last 12 months'
-                    else 'previous 12 months' end as period,
-               sum(stops * punctual_share) / sum(stops) as punctual_share,
-               sum(stops * canceled_share) / sum(stops) as canceled_share
-        from station_month
-        where {FULL_HISTORY} and month > (select m from latest) - interval 24 month
+        select category, case when {LAST_12_MONTHS} then 'last 12 months' else 'previous 12 months' end as period,
+               avg(is_punctual::int) as punctual_share, avg(is_canceled::int) as canceled_share
+        from fct_stops
+        where {FULL_HISTORY} and month > (select max(month) from fct_stops) - interval 24 month
         group by all order by category, period""")
 
 
@@ -126,8 +117,22 @@ def results_block(by_category: pd.DataFrame, period: pd.DataFrame, last_month: p
     ])
 
 
-def replace_block(readme: str, block: str) -> str:
-    start, end = readme.index(README_START) + len(README_START), readme.index(README_END)
+def lines_block(lines: pd.DataFrame) -> str:
+    rows = lines[lines.line.isin(README_LINES)].sort_values("punctual_share", ascending=False)
+    return "\n".join([
+        "| Line | Stops | Punctual | ≥ 15 min late |",
+        "|---|---:|---:|---:|",
+        *(f"| {r.line} | {int(r.stops):,} | {r.punctual_share:.1%} | {r.late_15_share:.1%} |".replace("%", " %")
+          for r in rows.itertuples()),
+        "",
+        f"All {len(lines)} lines with at least 1,000 stops are in [`results/summary.json`](results/summary.json).",
+    ])
+
+
+def replace_block(readme: str, name: str, block: str) -> str:
+    """Replaces the text between <!-- name:start --> and <!-- name:end -->."""
+    start_marker = f"<!-- {name}:start -->"
+    start, end = readme.index(start_marker) + len(start_marker), readme.index(f"<!-- {name}:end -->")
     return f"{readme[:start]}\n{block}\n{readme[end:]}"
 
 
@@ -142,10 +147,7 @@ def main():
     plot_hours(con, "docs/hours.png")
     yoy = year_on_year(con)
     lines = query(con, "select * from lines order by stops desc")
-    by_category = query(con, """
-        select category, count(*) as stops, avg(is_punctual::int) as punctual_share,
-               avg(is_canceled::int) as canceled_share, avg(is_late_15::int) as late_15_share
-        from fct_stops where month > (select max(month) from fct_stops) - interval 12 month group by all""")
+    by_category = query(con, f"select category, count(*) as stops, {SHARES} from fct_stops where {LAST_12_MONTHS} group by all order by all")
     period = query(con, "select min(service_date) as first_day, max(service_date) as last_day, count(*) as stops from fct_stops")
 
     summary = {"period": period.astype(str).to_dict("records")[0], "last_12_months_by_category": by_category.to_dict("records"),
@@ -153,8 +155,9 @@ def main():
                "lines": lines.to_dict("records")}
     Path("results/summary.json").write_text(json.dumps(summary, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
     last_month = pd.Timestamp(query(con, "select max(month) as m from fct_stops").m[0])
-    readme = Path("README.md")
-    readme.write_text(replace_block(readme.read_text(encoding="utf-8"), results_block(by_category, period, last_month)), encoding="utf-8")
+    text = Path("README.md").read_text(encoding="utf-8")
+    text = replace_block(text, "results", results_block(by_category, period, last_month))
+    Path("README.md").write_text(replace_block(text, "lines", lines_block(lines)), encoding="utf-8")
     for name, table in [("by category", by_category), ("by station", stations), ("year on year", yoy)]:
         print(f"\n{name}\n{table.round(3).to_string(index=False)}")
 

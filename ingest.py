@@ -44,11 +44,15 @@ def extract_sql(month: str, stations: list[str], target: Path) -> str:
 
 
 def months_to_fetch(available: list[str], present: set[str], requested: list[str] | None) -> list[str]:
-    """Missing months, plus the newest one again, since the archive keeps adding to it."""
+    """
+    Missing months, plus the newest one again, since the archive keeps adding to it. The newest month we
+    already have is fetched again too: it may have been incomplete when a newer one had not appeared yet.
+    """
     if requested:
         return [m for m in requested if m in available]
     missing = [m for m in available if m not in present]
-    return sorted(set(missing) | {available[-1]}) if available else []
+    newest_present = [m for m in available if m in present][-1:]
+    return sorted(set(missing) | set(available[-1:]) | set(newest_present))
 
 
 def fetch_month(con, month: str, stations: list[str], target: Path, attempts: int = 6) -> None:
